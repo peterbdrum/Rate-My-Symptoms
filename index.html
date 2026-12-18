@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Ayaka — Symptom Tracker</title>
+<title>My System Tracker</title>
 <style>
   :root {
     --bg: #f7f7f9;
@@ -162,7 +162,7 @@
 </head>
 <body>
 <header>
-  <h1>Ayaka — Symptom Tracker</h1>
+  <h1>My System Tracker</h1>
   <nav>
     <button id="tab-rate" class="active" onclick="showScreen('rate')">Rate my Symptoms</button>
     <button id="tab-settings" onclick="showScreen('settings')">Current Symptom Questions</button>
@@ -175,7 +175,7 @@
     <div class="card">
       <div id="rate-list"></div>
       <div id="rate-empty" class="empty" style="display:none;">
-        No symptoms configured. Go to “Current Symptom Questions” to add her symptoms.
+        No symptoms configured. Go to “Current Symptom Questions” to add symptoms.
       </div>
     </div>
 
@@ -195,12 +195,12 @@
   <section id="screen-settings" class="screen">
     <div class="card">
       <p class="muted">
-        These are the exact symptoms from Ayaka’s diary. Edit, remove, or add.
+        These are the current symptom questions. Edit, remove, or add.
         Changes apply immediately to the “Rate my Symptoms” screen.
       </p>
       <div id="settings-list"></div>
       <div class="row">
-        <input type="text" id="new-symptom" placeholder="Add a symptom in her words">
+        <input type="text" id="new-symptom" placeholder="Add a symptom">
         <button class="btn primary" onclick="addSymptom()">Add</button>
       </div>
     </div>
@@ -219,8 +219,8 @@
 </main>
 
 <script>
-const LS_SYMPTOMS = "ayaka_symptoms_v1";
-const LS_LOG = "ayaka_log_v1";
+const LS_SYMPTOMS = "system_tracker_symptoms_v1";
+const LS_LOG = "system_tracker_log_v1";
 
 const DEFAULT_SYMPTOMS = [
   "Pain (general)",
@@ -366,7 +366,7 @@ function exportLog() {
     return;
   }
 
-  let text = "AYAKA SYMPTOM LOG\n";
+  let text = "SYSTEM TRACKER LOG\n";
   text += "Exported: " + new Date().toLocaleString() + "\n";
   text += "=".repeat(50) + "\n\n";
 
@@ -390,7 +390,7 @@ function exportLog() {
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
   a.href = url;
-  a.download = "ayaka-symptom-log-" + new Date().toISOString().slice(0,10) + ".txt";
+  a.download = "system-tracker-log-" + new Date().toISOString().slice(0,10) + ".txt";
   document.body.appendChild(a);
   a.click();
   document.body.removeChild(a);
