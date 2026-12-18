@@ -6,158 +6,55 @@
 <title>My System Tracker</title>
 <style>
   :root {
-    --bg: #f7f7f9;
-    --card: #ffffff;
-    --text: #1c1c1e;
-    --muted: #6b6b70;
-    --border: #e2e2e6;
-    --accent: #2f6fed;
-    --ok: #2e9e5b;
+    --bg: #f7f7f9; --card: #ffffff; --text: #1c1c1e;
+    --muted: #6b6b70; --border: #e2e2e6; --accent: #2f6fed;
   }
   * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    -webkit-text-size-adjust: 100%;
-  }
-  header {
-    position: sticky;
-    top: 0;
-    background: var(--card);
-    border-bottom: 1px solid var(--border);
-    padding: env(safe-area-inset-top) 16px 0;
-    z-index: 10;
-  }
-  h1 {
-    font-size: 18px;
-    margin: 14px 0 10px;
-  }
-  nav {
-    display: flex;
-    gap: 8px;
-    padding-bottom: 10px;
-  }
-  nav button {
-    flex: 1;
-    padding: 10px 12px;
-    border: 1px solid var(--border);
-    background: var(--bg);
-    border-radius: 10px;
-    font-size: 15px;
-    font-weight: 600;
-    color: var(--muted);
-  }
-  nav button.active {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: #fff;
-  }
-  main {
-    padding: 16px;
-    max-width: 640px;
-    margin: 0 auto;
-  }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+         background: var(--bg); color: var(--text); -webkit-text-size-adjust: 100%; }
+  header { position: sticky; top: 0; background: var(--card);
+           border-bottom: 1px solid var(--border);
+           padding: env(safe-area-inset-top) 16px 0; z-index: 10; }
+  h1 { font-size: 18px; margin: 14px 0 10px; }
+  nav { display: flex; gap: 8px; padding-bottom: 10px; }
+  nav button { flex: 1; padding: 10px 12px; border: 1px solid var(--border);
+               background: var(--bg); border-radius: 10px; font-size: 15px;
+               font-weight: 600; color: var(--muted); }
+  nav button.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+  main { padding: 16px; max-width: 640px; margin: 0 auto; }
   .screen { display: none; }
   .screen.active { display: block; }
-  .card {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 14px;
-    margin-bottom: 12px;
-  }
-  .symptom-row {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 12px;
-  }
-  .symptom-label {
-    flex: 1;
-    font-size: 15px;
-    font-weight: 500;
-  }
-  .severity {
-    display: flex;
-    gap: 6px;
-  }
-  .severity button {
-    width: 38px;
-    height: 38px;
-    border: 2px solid var(--border);
-    border-radius: 8px;
-    font-size: 15px;
-    font-weight: 700;
-    background: #fff;
-    color: var(--muted);
-  }
-  .severity button.selected {
-    border-color: transparent;
-    color: #fff;
-  }
+  .card { background: var(--card); border: 1px solid var(--border);
+          border-radius: 12px; padding: 14px; margin-bottom: 12px; }
+  .symptom-row { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+  .symptom-label { flex: 1; font-size: 14px; font-weight: 500; line-height: 1.3; }
+  .severity { display: flex; gap: 5px; flex-shrink: 0; }
+  .severity button { width: 34px; height: 34px; border: 2px solid var(--border);
+                     border-radius: 8px; font-size: 14px; font-weight: 700;
+                     background: #fff; color: var(--muted); padding: 0; }
+  .severity button.selected { border-color: transparent; color: #fff; }
   .severity button[data-v="1"].selected { background: #2e9e5b; }
   .severity button[data-v="2"].selected { background: #7cb342; }
   .severity button[data-v="3"].selected { background: #f4b400; color: #1c1c1e; }
   .severity button[data-v="4"].selected { background: #ef7d1a; }
   .severity button[data-v="5"].selected { background: #d93025; }
-
-  textarea, input[type="text"] {
-    width: 100%;
-    font-size: 15px;
-    padding: 10px;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    font-family: inherit;
-    background: #fff;
-  }
+  textarea, input[type="text"] { width: 100%; font-size: 15px; padding: 10px;
+    border: 1px solid var(--border); border-radius: 8px; font-family: inherit; background: #fff; }
   textarea { min-height: 80px; resize: vertical; }
-
-  .btn {
-    display: inline-block;
-    padding: 10px 14px;
-    border-radius: 8px;
-    border: 1px solid var(--border);
-    background: #fff;
-    font-size: 15px;
-    font-weight: 600;
-    color: var(--text);
-    text-align: center;
-  }
-  .btn.primary {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: #fff;
-  }
+  .btn { display: inline-block; padding: 10px 14px; border-radius: 8px;
+         border: 1px solid var(--border); background: #fff; font-size: 15px;
+         font-weight: 600; color: var(--text); text-align: center; }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
   .btn.danger { color: #d93025; }
   .row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
   .muted { color: var(--muted); font-size: 13px; line-height: 1.4; }
-  .log-entry {
-    border-bottom: 1px solid var(--border);
-    padding: 10px 0;
-    font-size: 14px;
-    line-height: 1.45;
-  }
-  .log-entry:last-child { border-bottom: none; }
-  .log-time { font-weight: 600; }
   .empty { color: var(--muted); font-size: 14px; padding: 10px 0; }
-  .settings-item {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    margin-bottom: 8px;
-  }
+  .settings-item { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
   .settings-item input { flex: 1; }
-  .settings-item button {
-    width: 38px;
-    height: 38px;
-    border-radius: 8px;
-    border: 1px solid var(--border);
-    background: #fff;
-    font-size: 18px;
-    color: #d93025;
-  }
+  .settings-item button { width: 38px; height: 38px; border-radius: 8px;
+    border: 1px solid var(--border); background: #fff; font-size: 18px; color: #d93025; }
+  .filter-toggle { display: flex; align-items: center; gap: 8px; margin-bottom: 10px;
+                   font-size: 13px; color: var(--muted); }
 </style>
 </head>
 <body>
@@ -170,9 +67,12 @@
 </header>
 
 <main>
-  <!-- RATE SCREEN -->
   <section id="screen-rate" class="screen active">
     <div class="card">
+      <div class="filter-toggle">
+        <input type="checkbox" id="only-rated" onchange="renderRate()">
+        <label for="only-rated">Show only symptoms I've rated this session</label>
+      </div>
       <div id="rate-list"></div>
       <div id="rate-empty" class="empty" style="display:none;">
         No symptoms configured. Go to “Current Symptom Questions” to add symptoms.
@@ -181,7 +81,7 @@
 
     <div class="card">
       <div class="symptom-label" style="margin-bottom:6px;">Notes (exact location, activity, side effects)</div>
-      <textarea id="notes" placeholder="e.g. EXACT: right shoulder blade = 4. ACTIVITY: grocery run -> pain 2 to 4. Drowsy after Tizanidine."></textarea>
+      <textarea id="notes" placeholder="e.g. EXACT: right shoulder blade = 4. ACTIVITY: grocery run -> pain 2 to 4."></textarea>
     </div>
 
     <div class="row">
@@ -191,13 +91,10 @@
     <p class="muted" id="save-status"></p>
   </section>
 
-  <!-- SETTINGS SCREEN -->
   <section id="screen-settings" class="screen">
     <div class="card">
-      <p class="muted">
-        These are the current symptom questions. Edit, remove, or add.
-        Changes apply immediately to the “Rate my Symptoms” screen.
-      </p>
+      <p class="muted">These are the current symptom questions. Edit, remove, or add.
+        Changes apply immediately to the “Rate my Symptoms” screen.</p>
       <div id="settings-list"></div>
       <div class="row">
         <input type="text" id="new-symptom" placeholder="Add a symptom">
@@ -206,14 +103,18 @@
     </div>
 
     <div class="card">
+      <button class="btn" onclick="resetSymptomsToPreset()">Reset symptoms to preset (keeps log)</button>
+      <p class="muted">Replaces the symptoms list with the built-in preset. Your saved check-ins are not deleted.</p>
+    </div>
+
+    <div class="card">
       <button class="btn danger" onclick="clearAll()">Delete all data (symptoms + log)</button>
+      <p class="muted">Wipes symptoms and every saved check-in. After this, the app reloads the preset.</p>
     </div>
 
     <div class="card">
       <button class="btn" onclick="exportLog()">Export log as .txt</button>
-      <p class="muted">
-        Export saves a plain text file. On iPhone, it goes to Files → Downloads.
-      </p>
+      <p class="muted">On iPhone, exports land in Files → Downloads.</p>
     </div>
   </section>
 </main>
@@ -223,26 +124,82 @@ const LS_SYMPTOMS = "system_tracker_symptoms_v1";
 const LS_LOG = "system_tracker_log_v1";
 
 const DEFAULT_SYMPTOMS = [
-  "Pain (general)",
-  "Headache",
-  "Neck",
-  "Shoulders",
-  "Back",
-  "Knees",
-  "Hip",
-  "Wrists",
-  "Elbows",
-  "Index fingers and thumbs",
-  "Calves cramping",
-  "Tightness",
-  "Ankles",
-  "Feet",
-  "Chest",
-  "Tingling/cold sensation on both arms",
-  "Numbness",
-  "Stomach soreness",
-  "Both thighs",
-  "Left jaw"
+  'рҹӘ–General рҹҺ–пёҸPain',
+  'Muted, Dull, Weird Pain рҹ’Ҡ',
+  'рҹ«©Tired рҹҳ°',
+  'Woke up during рҹ’Ө рҹӣҢ',
+  'Wanted рҹ’Ө needed рҹҳҙ',
+  'Stayed рҹӣҢ',
+  'рҹҘҙ standing up',
+  'рҹҘұSleepy рҹҳӘ drowsy',
+  'Clumsy рҹҳ¬',
+  'рҹ’¬рҹ’Ё flying byрҹ‘Ӯ',
+  'рҹҳһ no fun',
+  'Easyрҹ”ҺрҹҰ·вңҚпёҸ',
+  'Painрҹ”ҺрҹҰ·вңҚпёҸ',
+  'рҹ’ЎвҳҖпёҸ or рҹ’Ҙрҹ‘ӮSensitive',
+  'рҹҡ«рҹҺ¶рҹҡҷ',
+  'Trauma memory рҹҳӯ',
+  'рҹӨ•рҹҳ–вқ—пёҸ',
+  'рҹӨ•',
+  'рҹ’Ҙрҹ’Җрҹ‘Ҳрҹ”Ә',
+  'рҹ‘ӮвҶәрҹ’Ҙ',
+  'рҹ•әрҹ§ҚрҹҸ»||рҹӨ•рҹӨ¬||рҹ§ҚрҹҸҪвҖҚвҷҖпёҸрҹ‘©рҹҸјвҖҚрҹҗ°вҖҚрҹ‘©рҹҸҫ',
+  'Jaw tight',
+  'Back neck pain',
+  'Front neck pain',
+  'рҹҷӮвҖҚвҶ•пёҸвҶ•рҹҳ«',
+  'рҹ’Җрҹ‘ҲрҹҳЈ',
+  'Shoulder pain (top)',
+  'Shoulder blade pain',
+  'Full back pain',
+  'Upper back pain',
+  'Upper hip / lower back pain',
+  'Back. right side рҹ‘Ҳрҹ”Ә',
+  'Left side, mid back pain',
+  'рҹҳ¶severe painрҹҳ®вҖҚрҹ’Ё',
+  'Hips pain',
+  'Hip joint pain',
+  'Sides of hip (aka love handles) pain',
+  'Tail bone pain рҹҚ‘',
+  'love handleрҹ‘Ҳрҹ”Ә',
+  'Knee pain',
+  'в¬ҶLeft kneeрҹ”Ә',
+  'вҶ“front knee pain',
+  'Calves cramp',
+  'Left вҶ“calf pain',
+  'Left thigh muscle spasm',
+  'Thigh pain',
+  'Outer side of thigh pain',
+  'Ankle pain',
+  'Foot pain',
+  'Heal pain',
+  'Wrist pain',
+  'Elbow pain',
+  'Right inside elbowрҹ”қhand pain',
+  'Upper arm pain',
+  'Arm soreness',
+  'рҹӘ–General рҹҺ–пёҸрҹ’Әarm pain',
+  'Index and thumb pain',
+  'Index and thumb knuckle pain',
+  'вҶҳрҹӨҷрҹҸ» pain',
+  'рҹӨңвҶ– pain',
+  'рҹӨҡnumb',
+  'вҶҳрҹ’ӘвҶ–numb',
+  'рҹҰ¶numb',
+  'рҹ’ӘрҹҘ¶tingle',
+  'рҹҰ¶рҹҘ¶tingle',
+  'рҹҰөрҹҸ»рҹҘ¶tingle',
+  'Chest pain (anxiety, trauma?)',
+  'Chest pain (regular)',
+  'рҹ”ӘвҶҳLeft chest',
+  'Upper chest sore',
+  '"Sit ups" sore abs / stomach sore',
+  'Sides of stomach sore',
+  'stomach + chest + absвҸҺ sore',
+  'рҹӘ–General рҹҺ–пёҸtightness',
+  'рҹӘ–General рҹҺ–пёҸstiffness',
+  'рҹӣ’рҹҡ¶рҹҸ»вҖҚвҷҖпёҸ10-20min'
 ];
 
 let symptoms = [];
@@ -252,27 +209,16 @@ let currentScores = {};
 function load() {
   try {
     symptoms = JSON.parse(localStorage.getItem(LS_SYMPTOMS));
-    if (!Array.isArray(symptoms) || symptoms.length === 0) {
-      symptoms = [...DEFAULT_SYMPTOMS];
-    }
-  } catch (e) {
-    symptoms = [...DEFAULT_SYMPTOMS];
-  }
+    if (!Array.isArray(symptoms) || symptoms.length === 0) symptoms = [...DEFAULT_SYMPTOMS];
+  } catch (e) { symptoms = [...DEFAULT_SYMPTOMS]; }
   try {
     log = JSON.parse(localStorage.getItem(LS_LOG));
     if (!Array.isArray(log)) log = [];
-  } catch (e) {
-    log = [];
-  }
+  } catch (e) { log = []; }
 }
 
-function saveSymptoms() {
-  localStorage.setItem(LS_SYMPTOMS, JSON.stringify(symptoms));
-}
-
-function saveLog() {
-  localStorage.setItem(LS_LOG, JSON.stringify(log));
-}
+function saveSymptoms() { localStorage.setItem(LS_SYMPTOMS, JSON.stringify(symptoms)); }
+function saveLog() { localStorage.setItem(LS_LOG, JSON.stringify(log)); }
 
 function showScreen(name) {
   document.getElementById("screen-rate").classList.toggle("active", name === "rate");
@@ -286,15 +232,26 @@ function showScreen(name) {
 function renderRate() {
   const list = document.getElementById("rate-list");
   const empty = document.getElementById("rate-empty");
+  const onlyRated = document.getElementById("only-rated").checked;
   list.innerHTML = "";
+
+  const visible = onlyRated
+    ? symptoms.filter(s => currentScores[s] !== undefined)
+    : symptoms;
 
   if (symptoms.length === 0) {
     empty.style.display = "block";
+    empty.textContent = "No symptoms configured. Go to “Current Symptom Questions” to add symptoms.";
+    return;
+  }
+  if (visible.length === 0) {
+    empty.style.display = "block";
+    empty.textContent = "Nothing scored yet this session. Uncheck the filter to see all symptoms.";
     return;
   }
   empty.style.display = "none";
 
-  symptoms.forEach((s, idx) => {
+  visible.forEach((s) => {
     const row = document.createElement("div");
     row.className = "symptom-row";
 
@@ -308,22 +265,17 @@ function renderRate() {
       const btn = document.createElement("button");
       btn.textContent = v;
       btn.dataset.v = v;
-      btn.dataset.idx = idx;
       if (currentScores[s] === v) btn.classList.add("selected");
       btn.onclick = () => selectSeverity(s, v, btn);
       sev.appendChild(btn);
     }
-
-    row.appendChild(label);
-    row.appendChild(sev);
-    list.appendChild(row);
+    row.appendChild(label); row.appendChild(sev); list.appendChild(row);
   });
 }
 
 function selectSeverity(symptom, value, btn) {
   currentScores[symptom] = value;
-  const parent = btn.parentElement;
-  parent.querySelectorAll("button").forEach(b => b.classList.remove("selected"));
+  btn.parentElement.querySelectorAll("button").forEach(b => b.classList.remove("selected"));
   btn.classList.add("selected");
 }
 
@@ -333,27 +285,17 @@ function saveEntry() {
     year: "numeric", month: "2-digit", day: "2-digit",
     hour: "2-digit", minute: "2-digit"
   });
-
   const scores = {};
-  symptoms.forEach(s => {
-    if (currentScores[s] !== undefined) scores[s] = currentScores[s];
-  });
-
+  symptoms.forEach(s => { if (currentScores[s] !== undefined) scores[s] = currentScores[s]; });
   const notes = document.getElementById("notes").value.trim();
 
   if (Object.keys(scores).length === 0 && !notes) {
-    document.getElementById("save-status").textContent = "Nothing to save yet. Tap at least one severity box or add a note.";
+    document.getElementById("save-status").textContent = "Nothing to save yet. Tap a severity box or add a note.";
     return;
   }
 
-  log.push({
-    timestamp: now.toISOString(),
-    displayTime: stamp,
-    scores: scores,
-    notes: notes
-  });
+  log.push({ timestamp: now.toISOString(), displayTime: stamp, scores, notes });
   saveLog();
-
   currentScores = {};
   document.getElementById("notes").value = "";
   document.getElementById("save-status").textContent = "Saved. " + log.length + " check-ins in the log.";
@@ -361,39 +303,24 @@ function saveEntry() {
 }
 
 function exportLog() {
-  if (log.length === 0) {
-    alert("No check-ins to export yet.");
-    return;
-  }
-
+  if (log.length === 0) { alert("No check-ins to export yet."); return; }
   let text = "SYSTEM TRACKER LOG\n";
   text += "Exported: " + new Date().toLocaleString() + "\n";
   text += "=".repeat(50) + "\n\n";
-
   log.forEach(entry => {
     text += entry.displayTime + "\n";
     const names = Object.keys(entry.scores);
-    if (names.length === 0) {
-      text += "  (no scores)\n";
-    } else {
-      names.forEach(n => {
-        text += "  " + n + ": " + entry.scores[n] + "/5\n";
-      });
-    }
-    if (entry.notes) {
-      text += "  Notes: " + entry.notes + "\n";
-    }
+    if (names.length === 0) text += "  (no scores)\n";
+    else names.forEach(n => { text += "  " + n + ": " + entry.scores[n] + "/5\n"; });
+    if (entry.notes) text += "  Notes: " + entry.notes + "\n";
     text += "\n";
   });
-
   const blob = new Blob([text], { type: "text/plain" });
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
   a.href = url;
   a.download = "system-tracker-log-" + new Date().toISOString().slice(0,10) + ".txt";
-  document.body.appendChild(a);
-  a.click();
-  document.body.removeChild(a);
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
   URL.revokeObjectURL(url);
 }
 
@@ -403,28 +330,13 @@ function renderSettings() {
   symptoms.forEach((s, idx) => {
     const row = document.createElement("div");
     row.className = "settings-item";
-
     const input = document.createElement("input");
-    input.type = "text";
-    input.value = s;
-    input.onchange = () => {
-      symptoms[idx] = input.value.trim() || s;
-      saveSymptoms();
-      renderRate();
-    };
-
+    input.type = "text"; input.value = s;
+    input.onchange = () => { symptoms[idx] = input.value.trim() || s; saveSymptoms(); renderRate(); };
     const del = document.createElement("button");
     del.textContent = "×";
-    del.onclick = () => {
-      symptoms.splice(idx, 1);
-      saveSymptoms();
-      renderSettings();
-      renderRate();
-    };
-
-    row.appendChild(input);
-    row.appendChild(del);
-    list.appendChild(row);
+    del.onclick = () => { symptoms.splice(idx, 1); saveSymptoms(); renderSettings(); renderRate(); };
+    row.appendChild(input); row.appendChild(del); list.appendChild(row);
   });
 }
 
@@ -432,20 +344,21 @@ function addSymptom() {
   const input = document.getElementById("new-symptom");
   const val = input.value.trim();
   if (!val) return;
-  symptoms.push(val);
-  saveSymptoms();
-  input.value = "";
-  renderSettings();
-  renderRate();
+  symptoms.push(val); saveSymptoms(); input.value = "";
+  renderSettings(); renderRate();
+}
+
+function resetSymptomsToPreset() {
+  if (!confirm("Replace the symptom list with the built-in preset? Your saved check-ins are kept.")) return;
+  symptoms = [...DEFAULT_SYMPTOMS];
+  saveSymptoms(); renderSettings(); renderRate();
 }
 
 function clearAll() {
   if (!confirm("Delete all symptoms and all log entries? This cannot be undone.")) return;
   localStorage.removeItem(LS_SYMPTOMS);
   localStorage.removeItem(LS_LOG);
-  load();
-  renderSettings();
-  renderRate();
+  load(); renderSettings(); renderRate();
   document.getElementById("notes").value = "";
   document.getElementById("save-status").textContent = "";
 }
