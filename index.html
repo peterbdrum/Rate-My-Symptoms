@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ayaka — Symptom Tracker</title>
+<style>
+  :root {
+    --bg: #f7f7f9;
+    --card: #ffffff;
+    --text: #1c1c1e;
+    --muted: #6b6b70;
+    --border: #e2e2e6;
+    --accent: #2f6fed;
+    --ok: #2e9e5b;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    -webkit-text-size-adjust: 100%;
+  }
+  header {
+    position: sticky;
+    top: 0;
+    background: var(--card);
+    border-bottom: 1px solid var(--border);
+    padding: env(safe-area-inset-top) 16px 0;
+    z-index: 10;
+  }
+  h1 {
+    font-size: 18px;
+    margin: 14px 0 10px;
+  }
+  nav {
+    display: flex;
+    gap: 8px;
+    padding-bottom: 10px;
+  }
+  nav button {
+    flex: 1;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--muted);
+  }
+  nav button.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+  main {
+    padding: 16px;
+    max-width: 640px;
+    margin: 0 auto;
+  }
+  .screen { display: none; }
+  .screen.active { display: block; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px;
+    margin-bottom: 12px;
+  }
+  .symptom-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .symptom-label {
+    flex: 1;
+    font-size: 15px;
+    font-weight: 500;
+  }
+  .severity {
+    display: flex;
+    gap: 6px;
+  }
+  .severity button {
+    width: 38px;
+    height: 38px;
+    border: 2px solid var(--border);
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 700;
+    background: #fff;
+    color: var(--muted);
+  }
+  .severity button.selected {
+    border-color: transparent;
+    color: #fff;
+  }
+  .severity button[data-v="1"].selected { background: #2e9e5b; }
+  .severity button[data-v="2"].selected { background: #7cb342; }
+  .severity button[data-v="3"].selected { background: #f4b400; color: #1c1c1e; }
+  .severity button[data-v="4"].selected { background: #ef7d1a; }
+  .severity button[data-v="5"].selected { background: #d93025; }
+
+  textarea, input[type="text"] {
+    width: 100%;
+    font-size: 15px;
+    padding: 10px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-family: inherit;
+    background: #fff;
+  }
+  textarea { min-height: 80px; resize: vertical; }
+
+  .btn {
+    display: inline-block;
+    padding: 10px 14px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: #fff;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text);
+    text-align: center;
+  }
+  .btn.primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+  .btn.danger { color: #d93025; }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+  .muted { color: var(--muted); font-size: 13px; line-height: 1.4; }
+  .log-entry {
+    border-bottom: 1px solid var(--border);
+    padding: 10px 0;
+    font-size: 14px;
+    line-height: 1.45;
+  }
+  .log-entry:last-child { border-bottom: none; }
+  .log-time { font-weight: 600; }
+  .empty { color: var(--muted); font-size: 14px; padding: 10px 0; }
+  .settings-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .settings-item input { flex: 1; }
+  .settings-item button {
+    width: 38px;
+    height: 38px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: #fff;
+    font-size: 18px;
+    color: #d93025;
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>Ayaka — Symptom Tracker</h1>
+  <nav>
+    <button id="tab-rate" class="active" onclick="showScreen('rate')">Rate my Symptoms</button>
+    <button id="tab-settings" onclick="showScreen('settings')">Current Symptom Questions</button>
+  </nav>
+</header>
+
+<main>
+  <!-- RATE SCREEN -->
+  <section id="screen-rate" class="screen active">
+    <div class="card">
+      <div id="rate-list"></div>
+      <div id="rate-empty" class="empty" style="display:none;">
+        No symptoms configured. Go to “Current Symptom Questions” to add her symptoms.
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="symptom-label" style="margin-bottom:6px;">Notes (exact location, activity, side effects)</div>
+      <textarea id="notes" placeholder="e.g. EXACT: right shoulder blade = 4. ACTIVITY: grocery run -> pain 2 to 4. Drowsy after Tizanidine."></textarea>
+    </div>
+
+    <div class="row">
+      <button class="btn primary" onclick="saveEntry()">Save this check-in</button>
+      <button class="btn" onclick="exportLog()">Export log as .txt</button>
+    </div>
+    <p class="muted" id="save-status"></p>
+  </section>
+
+  <!-- SETTINGS SCREEN -->
+  <section id="screen-settings" class="screen">
+    <div class="card">
+      <p class="muted">
+        These are the exact symptoms from Ayaka’s diary. Edit, remove, or add.
+        Changes apply immediately to the “Rate my Symptoms” screen.
+      </p>
+      <div id="settings-list"></div>
+      <div class="row">
+        <input type="text" id="new-symptom" placeholder="Add a symptom in her words">
+        <button class="btn primary" onclick="addSymptom()">Add</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <button class="btn danger" onclick="clearAll()">Delete all data (symptoms + log)</button>
+    </div>
+
+    <div class="card">
+      <button class="btn" onclick="exportLog()">Export log as .txt</button>
+      <p class="muted">
+        Export saves a plain text file. On iPhone, it goes to Files → Downloads.
+      </p>
+    </div>
+  </section>
+</main>
+
+<script>
+const LS_SYMPTOMS = "ayaka_symptoms_v1";
+const LS_LOG = "ayaka_log_v1";
+
+const DEFAULT_SYMPTOMS = [
+  "Pain (general)",
+  "Headache",
+  "Neck",
+  "Shoulders",
+  "Back",
+  "Knees",
+  "Hip",
+  "Wrists",
+  "Elbows",
+  "Index fingers and thumbs",
+  "Calves cramping",
+  "Tightness",
+  "Ankles",
+  "Feet",
+  "Chest",
+  "Tingling/cold sensation on both arms",
+  "Numbness",
+  "Stomach soreness",
+  "Both thighs",
+  "Left jaw"
+];
+
+let symptoms = [];
+let log = [];
+let currentScores = {};
+
+function load() {
+  try {
+    symptoms = JSON.parse(localStorage.getItem(LS_SYMPTOMS));
+    if (!Array.isArray(symptoms) || symptoms.length === 0) {
+      symptoms = [...DEFAULT_SYMPTOMS];
+    }
+  } catch (e) {
+    symptoms = [...DEFAULT_SYMPTOMS];
+  }
+  try {
+    log = JSON.parse(localStorage.getItem(LS_LOG));
+    if (!Array.isArray(log)) log = [];
+  } catch (e) {
+    log = [];
+  }
+}
+
+function saveSymptoms() {
+  localStorage.setItem(LS_SYMPTOMS, JSON.stringify(symptoms));
+}
+
+function saveLog() {
+  localStorage.setItem(LS_LOG, JSON.stringify(log));
+}
+
+function showScreen(name) {
+  document.getElementById("screen-rate").classList.toggle("active", name === "rate");
+  document.getElementById("screen-settings").classList.toggle("active", name === "settings");
+  document.getElementById("tab-rate").classList.toggle("active", name === "rate");
+  document.getElementById("tab-settings").classList.toggle("active", name === "settings");
+  if (name === "rate") renderRate();
+  if (name === "settings") renderSettings();
+}
+
+function renderRate() {
+  const list = document.getElementById("rate-list");
+  const empty = document.getElementById("rate-empty");
+  list.innerHTML = "";
+
+  if (symptoms.length === 0) {
+    empty.style.display = "block";
+    return;
+  }
+  empty.style.display = "none";
+
+  symptoms.forEach((s, idx) => {
+    const row = document.createElement("div");
+    row.className = "symptom-row";
+
+    const label = document.createElement("div");
+    label.className = "symptom-label";
+    label.textContent = s;
+
+    const sev = document.createElement("div");
+    sev.className = "severity";
+    for (let v = 1; v <= 5; v++) {
+      const btn = document.createElement("button");
+      btn.textContent = v;
+      btn.dataset.v = v;
+      btn.dataset.idx = idx;
+      if (currentScores[s] === v) btn.classList.add("selected");
+      btn.onclick = () => selectSeverity(s, v, btn);
+      sev.appendChild(btn);
+    }
+
+    row.appendChild(label);
+    row.appendChild(sev);
+    list.appendChild(row);
+  });
+}
+
+function selectSeverity(symptom, value, btn) {
+  currentScores[symptom] = value;
+  const parent = btn.parentElement;
+  parent.querySelectorAll("button").forEach(b => b.classList.remove("selected"));
+  btn.classList.add("selected");
+}
+
+function saveEntry() {
+  const now = new Date();
+  const stamp = now.toLocaleString("en-US", {
+    year: "numeric", month: "2-digit", day: "2-digit",
+    hour: "2-digit", minute: "2-digit"
+  });
+
+  const scores = {};
+  symptoms.forEach(s => {
+    if (currentScores[s] !== undefined) scores[s] = currentScores[s];
+  });
+
+  const notes = document.getElementById("notes").value.trim();
+
+  if (Object.keys(scores).length === 0 && !notes) {
+    document.getElementById("save-status").textContent = "Nothing to save yet. Tap at least one severity box or add a note.";
+    return;
+  }
+
+  log.push({
+    timestamp: now.toISOString(),
+    displayTime: stamp,
+    scores: scores,
+    notes: notes
+  });
+  saveLog();
+
+  currentScores = {};
+  document.getElementById("notes").value = "";
+  document.getElementById("save-status").textContent = "Saved. " + log.length + " check-ins in the log.";
+  renderRate();
+}
+
+function exportLog() {
+  if (log.length === 0) {
+    alert("No check-ins to export yet.");
+    return;
+  }
+
+  let text = "AYAKA SYMPTOM LOG\n";
+  text += "Exported: " + new Date().toLocaleString() + "\n";
+  text += "=".repeat(50) + "\n\n";
+
+  log.forEach(entry => {
+    text += entry.displayTime + "\n";
+    const names = Object.keys(entry.scores);
+    if (names.length === 0) {
+      text += "  (no scores)\n";
+    } else {
+      names.forEach(n => {
+        text += "  " + n + ": " + entry.scores[n] + "/5\n";
+      });
+    }
+    if (entry.notes) {
+      text += "  Notes: " + entry.notes + "\n";
+    }
+    text += "\n";
+  });
+
+  const blob = new Blob([text], { type: "text/plain" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "ayaka-symptom-log-" + new Date().toISOString().slice(0,10) + ".txt";
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
+function renderSettings() {
+  const list = document.getElementById("settings-list");
+  list.innerHTML = "";
+  symptoms.forEach((s, idx) => {
+    const row = document.createElement("div");
+    row.className = "settings-item";
+
+    const input = document.createElement("input");
+    input.type = "text";
+    input.value = s;
+    input.onchange = () => {
+      symptoms[idx] = input.value.trim() || s;
+      saveSymptoms();
+      renderRate();
+    };
+
+    const del = document.createElement("button");
+    del.textContent = "×";
+    del.onclick = () => {
+      symptoms.splice(idx, 1);
+      saveSymptoms();
+      renderSettings();
+      renderRate();
+    };
+
+    row.appendChild(input);
+    row.appendChild(del);
+    list.appendChild(row);
+  });
+}
+
+function addSymptom() {
+  const input = document.getElementById("new-symptom");
+  const val = input.value.trim();
+  if (!val) return;
+  symptoms.push(val);
+  saveSymptoms();
+  input.value = "";
+  renderSettings();
+  renderRate();
+}
+
+function clearAll() {
+  if (!confirm("Delete all symptoms and all log entries? This cannot be undone.")) return;
+  localStorage.removeItem(LS_SYMPTOMS);
+  localStorage.removeItem(LS_LOG);
+  load();
+  renderSettings();
+  renderRate();
+  document.getElementById("notes").value = "";
+  document.getElementById("save-status").textContent = "";
+}
+
+load();
+renderRate();
+renderSettings();
+</script>
+</body>
+</html>
